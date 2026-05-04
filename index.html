@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgriVision - Plasma Agriculture Laboratory. Innovative plasma technology for sustainable agriculture research." />
+  <meta name="keywords" content="plasma agriculture, AgriVision, sustainable farming, plasma technology, seed treatment" />
+  <title>AgriVision | Plasma Agriculture Laboratory</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --green: #1a7a3c;
+      --green-light: #2da84f;
+      --green-pale: #e8f5ec;
+      --blue: #0d4f8b;
+      --blue-light: #1976d2;
+      --blue-pale: #e3f0fa;
+      --gold: #c8a84b;
+      --dark: #0d1b0f;
+      --dark2: #1a2b1c;
+      --white: #ffffff;
+      --off-white: #f7faf8;
+      --gray: #6b7c72;
+      --light-gray: #eef2ef;
+      --text: #1c2e22;
+      --text-light: #4a6150;
+      --radius: 14px;
+      --shadow: 0 8px 40px rgba(13,75,58,0.12);
+      --shadow-lg: 0 20px 60px rgba(13,75,58,0.18);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== PRELOADER ===== */
+    #preloader {
+      position: fixed; inset: 0; z-index: 99999;
+      background: var(--dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; }
+    .preloader-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 800;
+      color: var(--white);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .preloader-logo span { color: var(--green-light); }
+    .preloader-sub { color: #aaa; font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 40px; }
+    .preloader-bar {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px; overflow: hidden;
+    }
+    .preloader-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--green-light), var(--blue-light));
+      border-radius: 999px;
+      animation: preload 2.5s ease forwards;
+    }
+    @keyframes preload { to { width: 100%; } }
+
+    /* ===== POPUP MODAL ===== */
+    #founders-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.75);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      backdrop-filter: blur(6px);
+    }
+    #founders-modal.show { opacity: 1; visibility: visible; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px; width: 92%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+      transform: scale(0.85);
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+    }
+    #founders-modal.show .modal-box { transform: scale(1); }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
+      width: 34px; height: 34px;
+      background: rgba(0,0,0,0.5);
+      border: none; cursor: pointer;
+      border-radius: 50%;
+      color: #fff; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--green); }
+    .modal-img-wrap {
+      width: 100%; height: 280px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .modal-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .modal-img-placeholder {
+      text-align: center; color: rgba(255,255,255,0.7);
+      z-index: 1; padding: 20px;
+    }
+    .modal-img-placeholder i { font-size: 64px; margin-bottom: 12px; opacity: 0.6; }
+    .modal-img-placeholder p { font-size: 0.9rem; }
+    .modal-img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: none;
+    }
+    .modal-body {
+      padding: 28px 32px 36px;
+      text-align: center;
+    }
+    .modal-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--green);
+      margin-bottom: 10px;
+    }
+    .modal-body p {
+      color: var(--gray); font-size: 0.95rem;
+      margin-bottom: 24px; line-height: 1.6;
+    }
+    .modal-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--blue-light));
+      border-radius: 2px; margin: 0 auto 20px;
+    }
+    .modal-btn {
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      color: #fff; border: none;
+      padding: 13px 36px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,122,60,0.35); }
+
+    /* ===== STICKY NAV ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      transition: background 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(13,27,15,0.97);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.25);
+      height: 64px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem; font-weight: 800;
+      color: #fff; letter-spacing: 1px;
+    }
+    .nav-brand span { color: var(--green-light); }
+    .nav-links {
+      display: flex; gap: 8px; align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.9rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .nav-cta {
+      background: var(--green-light) !important;
+      color: #fff !important; border-radius: 50px !important;
+      padding: 9px 22px !important;
+    }
+    .nav-cta:hover { background: var(--green) !important; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,168,79,0.4) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 5px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(13,27,15,0.98);
+      padding: 20px 5% 30px;
+      flex-direction: column; gap: 4px;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+    /* ===== HERO ===== */
+    #hero {
+      height: 100vh; min-height: 680px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,27,15,0.55) 0%, rgba(13,27,15,0.7) 50%, rgba(13,27,15,0.85) 100%),
+        url('https://image-static.collegedunia.com/public/college_data/images/campusimage/16280628401.jpg') center/cover no-repeat;
+    }
+    .hero-particles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(45,168,79,0.15);
+      animation: float-particle 8s ease-in-out infinite;
+    }
+    @keyframes float-particle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-30px) scale(1.1); opacity: 0.6; }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 880px; padding: 0 24px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(45,168,79,0.2);
+      border: 1px solid rgba(45,168,79,0.4);
+      color: #7dda96; padding: 8px 20px;
+      border-radius: 50px; font-size: 0.82rem;
+      font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 24px;
+      animation: fadeInDown 1s ease 0.3s both;
+    }
+    .hero-badge i { font-size: 0.75rem; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 800; color: #fff;
+      line-height: 1.05; letter-spacing: -1px;
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    .hero-title .highlight { color: var(--green-light); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 620px; margin: 0 auto 40px;
+      font-weight: 400; line-height: 1.65;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.9s both;
+    }
+    .btn-primary {
+      background: var(--green-light);
+      color: #fff; padding: 16px 40px;
+      border-radius: 50px; font-size: 1rem;
+      font-weight: 600; border: none; cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex; align-items: center; gap: 10px;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      background: var(--green);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(45,168,79,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff; padding: 15px 38px;
+      border-radius: 50px; font-size: 1rem;
+      font-weight: 600; border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer; transition: all 0.3s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-outline:hover {
+      border-color: #fff; background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 1.5px;
+      text-transform: uppercase; animation: bounce 2s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FLASH NEWS ===== */
+    #flash-news {
+      background: linear-gradient(90deg, var(--green) 0%, var(--blue) 100%);
+      padding: 0; overflow: hidden;
+      position: relative;
+    }
+    .flash-inner {
+      display: flex; align-items: stretch;
+    }
+    .flash-label {
+      background: rgba(0,0,0,0.25);
+      color: #fff; padding: 14px 24px;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .flash-label i { animation: pulse 1.5s ease infinite; color: #ffd770; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .flash-ticker {
+      flex: 1; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .ticker-track {
+      display: flex; align-items: center;
+      animation: ticker-scroll 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      color: rgba(255,255,255,0.95);
+      font-size: 0.92rem; font-weight: 500;
+      padding: 14px 48px 14px 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .ticker-item::before {
+      content: '⚡';
+      font-size: 0.85rem;
+    }
+    .ticker-sep { color: rgba(255,255,255,0.3); margin: 0 24px 0 0; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    section { padding: 100px 5%; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--green); font-size: 0.82rem;
+      font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-tag::before, .section-tag::after {
+      content: ''; display: block;
+      width: 30px; height: 1px; background: var(--green);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--text);
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--text-light); font-size: 1.05rem;
+      max-width: 600px; margin: 0 auto; line-height: 1.7;
+    }
+
+    /* ===== STATS STRIP ===== */
+    #stats {
+      background: var(--dark2);
+      padding: 60px 5%;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px; max-width: 1100px; margin: 0 auto;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 800;
+      color: var(--green-light); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .stat-divider {
+      width: 2px; background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about { background: var(--off-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-img-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+    .about-img-main {
+      width: 100%; height: 480px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-img-main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm-42 12c0 1.657 1.343 3 3 3s3-1.343 3-3-1.343-3-3-3-3 1.343-3 3zm-6-3c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.06' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    .about-img-icon { font-size: 80px; color: rgba(255,255,255,0.3); z-index: 1; }
+    .about-badge {
+      position: absolute; bottom: 24px; right: -16px;
+      background: #fff; padding: 18px 24px;
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 14px;
+      min-width: 220px;
+    }
+    .about-badge-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green); font-size: 22px; flex-shrink: 0;
+    }
+    .about-badge-text strong {
+      display: block; font-size: 1.1rem; color: var(--text); font-weight: 700;
+    }
+    .about-badge-text span { font-size: 0.8rem; color: var(--gray); }
+    .about-text-col {}
+    .about-text-col h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--text);
+      line-height: 1.2; margin-bottom: 24px;
+    }
+    .about-text-col p {
+      color: var(--text-light); font-size: 1rem;
+      line-height: 1.8; margin-bottom: 20px;
+    }
+    .about-features {
+      display: flex; flex-direction: column; gap: 16px;
+      margin: 32px 0;
+    }
+    .about-feat {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 18px 20px;
+      background: #fff; border-radius: 12px;
+      border-left: 4px solid var(--green);
+      box-shadow: 0 2px 12px rgba(26,122,60,0.08);
+      transition: transform 0.2s;
+    }
+    .about-feat:hover { transform: translateX(6px); }
+    .about-feat i {
+      color: var(--green); font-size: 1.3rem; margin-top: 2px; flex-shrink: 0;
+    }
+    .about-feat h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .about-feat p { font-size: 0.88rem; color: var(--gray); margin: 0; line-height: 1.5; }
+
+    /* ===== EVENTS SECTION ===== */
+    #events { background: #fff; }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; max-width: 1200px; margin: 0 auto 48px;
+    }
+    .event-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: #fff;
+    }
+    .event-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    .event-img {
+      height: 200px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .event-img i { font-size: 52px; color: rgba(255,255,255,0.7); z-index: 1; }
+    .event-tag-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #fff; padding: 5px 14px;
+      border-radius: 50px; font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; z-index: 2;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .event-body { padding: 24px; }
+    .event-date {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--green); font-size: 0.82rem;
+      font-weight: 600; margin-bottom: 10px;
+    }
+    .event-body h3 {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .event-body p {
+      color: var(--gray); font-size: 0.9rem;
+      line-height: 1.6; margin-bottom: 18px;
+    }
+    .event-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--green); font-weight: 600; font-size: 0.88rem;
+      transition: gap 0.2s;
+    }
+    .event-link:hover { gap: 10px; }
+    .view-all-wrap { text-align: center; }
+    .btn-green {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green); color: #fff;
+      padding: 15px 40px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 600;
+      border: none; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-green:hover {
+      background: var(--green-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(26,122,60,0.35);
+    }
+
+    /* ===== GALLERY SECTION ===== */
+    #gallery { background: var(--dark); overflow: hidden; }
+    #gallery .section-title { color: #fff; }
+    #gallery .section-desc { color: rgba(255,255,255,0.65); }
+    #gallery .section-tag { color: var(--green-light); }
+    #gallery .section-tag::before, #gallery .section-tag::after { background: var(--green-light); }
+    .gallery-cats {
+      display: flex; gap: 12px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .gallery-cat {
+      padding: 9px 22px; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gallery-cat.active, .gallery-cat:hover {
+      background: var(--green-light); border-color: var(--green-light);
+      color: #fff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; max-width: 1300px; margin: 0 auto 48px;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden;
+      position: relative; aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .gallery-item-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.07); }
+    .gallery-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-overlay h4 { color: #fff; font-size: 0.95rem; font-weight: 600; }
+    .gallery-item-overlay span { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+
+    /* ===== 360 DEGREE VIEW ===== */
+    #campus-view { background: var(--off-white); padding: 100px 5%; }
+    .campus-view-wrap {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .campus-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; color: var(--text);
+      margin-bottom: 20px; line-height: 1.25;
+    }
+    .campus-text p {
+      color: var(--text-light); font-size: 1rem;
+      line-height: 1.75; margin-bottom: 28px;
+    }
+    .campus-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .campus-feat {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--text-light); font-size: 0.95rem;
+    }
+    .campus-feat i { color: var(--green); font-size: 1.1rem; width: 24px; }
+    .map-container {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .map-container iframe {
+      width: 100%; height: 420px;
+      border: none; display: block;
+    }
+    .map-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(255,255,255,0.95);
+      padding: 10px 18px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--green);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    /* ===== CONTRIBUTORS ===== */
+    #contributors { background: var(--off-white); }
+    .guide-card {
+      background: #fff; border-radius: 20px;
+      overflow: hidden; max-width: 900px; margin: 0 auto 80px;
+      box-shadow: var(--shadow-lg);
+      display: flex; gap: 0;
+    }
+    .guide-left {
+      width: 280px; flex-shrink: 0;
+      background: linear-gradient(160deg, var(--green) 0%, var(--blue) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .guide-avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px; color: rgba(255,255,255,0.8);
+      margin-bottom: 20px; overflow: hidden;
+    }
+    .guide-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; }
+    .guide-name { color: #fff; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .guide-role {
+      color: rgba(255,255,255,0.75); font-size: 0.82rem;
+      letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+    }
+    .guide-right { padding: 48px 44px; flex: 1; }
+    .guide-right h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--text);
+      margin-bottom: 8px;
+    }
+    .guide-quals {
+      color: var(--green); font-size: 0.88rem;
+      font-weight: 600; margin-bottom: 24px;
+    }
+    .guide-desc {
+      color: var(--text-light); font-size: 0.97rem;
+      line-height: 1.75; margin-bottom: 28px;
+    }
+    .guide-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .guide-tag {
+      background: var(--green-pale); color: var(--green);
+      padding: 7px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .students-section { }
+    .students-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 700;
+      color: var(--text); text-align: center;
+      margin-bottom: 40px;
+    }
+    .students-slider-wrap { position: relative; overflow: hidden; }
+    .students-track {
+      display: flex; gap: 20px;
+      animation: slide-students 35s linear infinite;
+    }
+    .students-track:hover { animation-play-state: paused; }
+    @keyframes slide-students {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .student-card {
+      background: #fff; border-radius: 16px;
+      padding: 28px 24px; text-align: center;
+      min-width: 200px; flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .student-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .student-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.5rem;
+    }
+    .student-name { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .student-dept { font-size: 0.78rem; color: var(--gray); }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: #fff; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--off-white); border-radius: 16px;
+      padding: 32px; position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .testi-quote {
+      position: absolute; top: 24px; right: 28px;
+      font-size: 3.5rem; color: var(--green-pale);
+      font-family: Georgia, serif; line-height: 1;
+    }
+    .stars {
+      display: flex; gap: 3px; margin-bottom: 16px;
+    }
+    .stars i { color: #f59e0b; font-size: 0.9rem; }
+    .testi-text {
+      color: var(--text-light); font-size: 0.97rem;
+      line-height: 1.75; margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .testi-info strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .testi-info span { font-size: 0.8rem; color: var(--gray); }
+
+    /* ===== RESEARCH HIGHLIGHTS ===== */
+    #research { background: var(--dark2); }
+    #research .section-title { color: #fff; }
+    #research .section-desc { color: rgba(255,255,255,0.6); }
+    #research .section-tag { color: var(--green-light); }
+    #research .section-tag::before, #research .section-tag::after { background: var(--green-light); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .research-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 32px;
+      transition: all 0.3s; cursor: default;
+    }
+    .research-card:hover {
+      background: rgba(45,168,79,0.08);
+      border-color: rgba(45,168,79,0.3);
+      transform: translateY(-6px);
+    }
+    .research-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 24px; margin-bottom: 24px;
+    }
+    .research-card h3 {
+      color: #fff; font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .research-card p {
+      color: rgba(255,255,255,0.55); font-size: 0.9rem;
+      line-height: 1.7; margin-bottom: 20px;
+    }
+    .research-tag {
+      background: rgba(45,168,79,0.15); color: var(--green-light);
+      padding: 5px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+      display: inline-block;
+    }
+
+    /* ===== SOCIAL FLOATING ===== */
+    .social-float {
+      position: fixed; right: 0; top: 50%;
+      transform: translateY(-50%);
+      z-index: 500;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .social-float-btn {
+      width: 46px; height: 46px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+      transition: width 0.3s, padding 0.3s;
+      position: relative; overflow: hidden;
+      border-radius: 8px 0 0 8px;
+    }
+    .social-float-btn.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-float-btn.facebook { background: #1877f2; }
+    .social-float-btn:hover { width: 60px; }
+    .social-float-btn span {
+      display: none; font-size: 0.7rem;
+      font-weight: 600; white-space: nowrap;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      padding: 80px 5% 0;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 60px; margin-bottom: 60px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 800;
+      color: #fff; margin-bottom: 16px;
+    }
+    .footer-brand span { color: var(--green-light); }
+    .footer-desc { font-size: 0.9rem; line-height: 1.75; margin-bottom: 24px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-social {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); font-size: 16px;
+      transition: all 0.2s;
+    }
+    .footer-social:hover { background: var(--green); color: #fff; transform: translateY(-3px); }
+    .footer-col h4 {
+      color: #fff; font-size: 1rem; font-weight: 700;
+      margin-bottom: 20px; letter-spacing: 0.5px;
+      position: relative; padding-bottom: 12px;
+    }
+    .footer-col h4::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 32px; height: 2px; background: var(--green-light);
+      border-radius: 2px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6); font-size: 0.9rem;
+      transition: color 0.2s; display: flex; align-items: center; gap: 8px;
+    }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-links a::before { content: '→'; font-size: 0.8rem; }
+    .footer-contact { display: flex; flex-direction: column; gap: 14px; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+    .footer-contact-item i { color: var(--green-light); font-size: 1rem; margin-top: 3px; flex-shrink: 0; }
+    .footer-contact-item span { font-size: 0.88rem; line-height: 1.55; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.85rem; }
+    .footer-copy a { color: var(--green-light); transition: color 0.2s; }
+    .footer-copy a:hover { color: #fff; }
+
+    /* ===== BACK TO TOP ===== */
+    #back-top {
+      position: fixed; bottom: 30px; right: 70px;
+      width: 46px; height: 46px;
+      background: var(--green);
+      border-radius: 12px; border: none;
+      color: #fff; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s; z-index: 400;
+      box-shadow: 0 4px 16px rgba(26,122,60,0.35);
+    }
+    #back-top.show { opacity: 1; visibility: visible; }
+    #back-top:hover { background: var(--green-light); transform: translateY(-3px); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .about-badge { right: 0; }
+      .guide-card { flex-direction: column; }
+      .guide-left { width: 100%; padding: 40px 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .campus-view-wrap { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: 3rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .guide-right { padding: 32px 28px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.4rem; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 280px; justify-content: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ===== UTILITIES ===== */
+    .max-w { max-width: 1300px; margin: 0 auto; }
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 32px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+  <div class="preloader-logo">Agri<span>Vision</span></div>
+  <div class="preloader-sub">Plasma Agriculture Laboratory</div>
+  <div class="preloader-bar">
+    <div class="preloader-fill"></div>
+  </div>
+</div>
+
+<!-- ===== FOUNDERS POPUP ===== -->
+<div id="founders-modal">
+  <div class="modal-box">
+    
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    
+    <div class="modal-img-wrap">
+      <!-- Founder Image -->
+      <img src="founder.png">
+    </div>
+    
+    <div class="modal-body">
+      <h3>🙏 With Blessings of Our Founders</h3>
+      <div class="modal-divider"></div>
+      <p>We carry forward the vision and dedication of those who built the foundation of excellence at our institution.</p>
+      <button class="modal-btn" onclick="closeModal()">
+        Enter AgriVision 
+        <i class="fas fa-arrow-right" style="margin-left:8px"></i>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">Agri<span>Vision</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#campus-view">Campus</a></li>
+    <li><a href="#contributors">Team</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#events" onclick="toggleMenu()">Events</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#campus-view" onclick="toggleMenu()">Campus</a>
+  <a href="#contributors" onclick="toggleMenu()">Team</a>
+  <a href="#research" onclick="toggleMenu()">Research</a>
+  <a href="#testimonials" onclick="toggleMenu()">Testimonials</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-atom"></i>
+      Plasma Agriculture Research Lab
+    </div>
+    <h1 class="hero-title">Agri<span class="highlight">Vision</span></h1>
+    <p class="hero-subtitle">Innovative Plasma Technology for Sustainable Agriculture — Pioneering the future of seed treatment and crop enhancement through advanced plasma science.</p>
+    <div class="hero-btns">
+      <a href="#research" class="btn-primary">
+        <i class="fas fa-flask"></i> Explore Research
+      </a>
+      <a href="#about" class="btn-outline">
+        <i class="fas fa-play-circle"></i> Learn More
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== FLASH NEWS ===== -->
+<div id="flash-news">
+  <div class="flash-inner">
+    <div class="flash-label">
+      <i class="fas fa-circle"></i> LIVE UPDATES
+    </div>
+    <div class="flash-ticker">
+      <div class="ticker-track">
+        <div class="ticker-item">Treated Tomato Seeds at Plasma shows best result at 18kV — breakthrough in germination rate observed</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">Approved copyright on Plasma AgriVision website from Copyright Office of India</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">New research paper on cold plasma seed treatment submitted to IEEE journal</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">AgriVision lab recognized for innovation in sustainable agriculture practices</div>
+        <span class="ticker-sep">|</span>
+        <!-- Duplicate for seamless loop -->
+        <div class="ticker-item">Treated Tomato Seeds at Plasma shows best result at 18kV — breakthrough in germination rate observed</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">Approved copyright on Plasma AgriVision website from Copyright Office of India</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">New research paper on cold plasma seed treatment submitted to IEEE journal</div>
+        <span class="ticker-sep">|</span>
+        <div class="ticker-item">AgriVision lab recognized for innovation in sustainable agriculture practices</div>
+        <span class="ticker-sep">|</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STATS ===== -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item" data-aos="fade-up">
+      <div class="stat-num">18kV</div>
+      <div class="stat-label">Optimal Plasma Voltage</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+      <div class="stat-num">14+</div>
+      <div class="stat-label">Student Researchers</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Copyright Awarded</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Research Publications</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Eco-Friendly Process</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap" data-aos="fade-right">
+      <div class="about-img-main">
+        <i class="fas fa-seedling about-img-icon"></i>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-icon"><i class="fas fa-award"></i></div>
+        <div class="about-badge-text">
+          <strong>Copyright Certified</strong>
+          <span>Copyright Office of India</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text-col" data-aos="fade-left">
+      <div class="section-tag">About AgriVision</div>
+      <h2>Merging Plasma Physics with Agricultural Science</h2>
+      <p>AgriVision is a pioneering college-based research laboratory that combines advanced plasma technology with agricultural science to revolutionize seed treatment, germination enhancement, and sustainable farming practices.</p>
+      <p>Our multidisciplinary team works at the intersection of electrical engineering, biochemistry, and agronomy to develop eco-friendly, chemical-free solutions for modern agriculture.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <i class="fas fa-bolt"></i>
+          <div>
+            <h4>Plasma Seed Treatment</h4>
+            <p>Exposing seeds to controlled cold plasma at optimal voltages for enhanced germination rates.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <i class="fas fa-microscope"></i>
+          <div>
+            <h4>Biochemical Analysis</h4>
+            <p>Rigorous analysis of treated seeds to understand molecular-level changes and enzyme activity.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <i class="fas fa-leaf"></i>
+          <div>
+            <h4>Sustainable Approach</h4>
+            <p>100% chemical-free treatment process aligned with environmental conservation goals.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#research" class="btn-green" style="display:inline-flex">
+        <i class="fas fa-arrow-right"></i> Discover Research
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTS ===== -->
+<section id="events">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Events Conducted</div>
+    <h2 class="section-title">Knowledge Exchange & Demonstrations</h2>
+    <p class="section-desc">Our lab hosts a range of academic events, workshops, and demonstrations to spread awareness about plasma agriculture technology.</p>
+  </div>
+  <div class="events-grid">
+    <div class="event-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="event-img" style="background: linear-gradient(135deg, #1a7a3c, #0d4f8b);">
+        <div class="event-tag-badge">Workshop</div>
+        <i class="fas fa-chalkboard-teacher"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2024 | GSSS IET for Women</div>
+        <h3>Hands-On Plasma Agriculture Workshop</h3>
+        <p>An interactive workshop where participants explored plasma generation setups, seed treatment procedures, and observed real-time germination experiments.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="event-card" data-aos="fade-up" data-aos-delay="120">
+      <div class="event-img" style="background: linear-gradient(135deg, #0d4f8b, #6d28d9);">
+        <div class="event-tag-badge">Demonstration</div>
+        <i class="fas fa-atom"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2024 | Lab Premises</div>
+        <h3>Live Plasma Reactor Demonstration</h3>
+        <p>Live demonstration of the cold plasma discharge unit, showcasing voltage regulation, arc control, and seed exposure techniques to students and faculty.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="event-card" data-aos="fade-up" data-aos-delay="240">
+      <div class="event-img" style="background: linear-gradient(135deg, #b45309, #1a7a3c);">
+        <div class="event-tag-badge">Guest Lecture</div>
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2024 | Seminar Hall</div>
+        <h3>Expert Lecture: Future of Plasma in Agriculture</h3>
+        <p>Distinguished industry experts and researchers addressed students on the global landscape of plasma agriculture and its commercialization potential.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="event-card" data-aos="fade-up" data-aos-delay="360">
+      <div class="event-img" style="background: linear-gradient(135deg, #0891b2, #1a7a3c);">
+        <div class="event-tag-badge">Seminar</div>
+        <i class="fas fa-flask"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2023 | Conference Room</div>
+        <h3>Biochemical Analysis & Results Presentation</h3>
+        <p>Research team presented findings from biochemical analysis of plasma-treated tomato seeds, including enzyme activity, protein content, and germination statistics.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="event-card" data-aos="fade-up" data-aos-delay="480">
+      <div class="event-img" style="background: linear-gradient(135deg, #7c3aed, #0d4f8b);">
+        <div class="event-tag-badge">Inauguration</div>
+        <i class="fas fa-flag"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2023 | Main Hall</div>
+        <h3>AgriVision Lab Inauguration Ceremony</h3>
+        <p>Grand inauguration of the AgriVision Plasma Agriculture Laboratory in the presence of dignitaries, faculty members, and enthusiastic students.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="event-card" data-aos="fade-up" data-aos-delay="600">
+      <div class="event-img" style="background: linear-gradient(135deg, #dc2626, #b45309);">
+        <div class="event-tag-badge">Competition</div>
+        <i class="fas fa-trophy"></i>
+      </div>
+      <div class="event-body">
+        <div class="event-date"><i class="far fa-calendar"></i> 2024 | State Level</div>
+        <h3>State Level Science & Innovation Competition</h3>
+        <p>AgriVision team participated and achieved recognition in a state-level innovation competition, presenting plasma agriculture as a future-ready technology.</p>
+        <a href="#" class="event-link">Read More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="view-all-wrap" data-aos="fade-up">
+    <a href="#" class="btn-green"><i class="fas fa-calendar-alt"></i> View All Events</a>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Gallery</div>
+    <h2 class="section-title">Moments from Our Lab</h2>
+    <p class="section-desc">A glimpse into our research activities, celebrations, and milestones at the AgriVision Plasma Agriculture Laboratory.</p>
+  </div>
+  <div class="gallery-cats" data-aos="fade-up">
+    <div class="gallery-cat active" onclick="filterGallery(this, 'all')">All</div>
+    <div class="gallery-cat" onclick="filterGallery(this, 'inauguration')">Inauguration</div>
+    <div class="gallery-cat" onclick="filterGallery(this, 'expert')">Expert Visit</div>
+    <div class="gallery-cat" onclick="filterGallery(this, 'biochemical')">Biochemical Analysis</div>
+    <div class="gallery-cat" onclick="filterGallery(this, 'achievements')">Achievements</div>
+  </div>
+  <div class="gallery-grid max-w" data-aos="fade-up">
+    <!-- Inauguration -->
+    <div class="gallery-item" data-cat="inauguration">
+        <img src="i1.jpeg" alt="Dr. Jagadisha N">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #1a7a3c 0%, #0d4f8b 100%);">
+        <i class="fas fa-flag" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Lab Inauguration</h4><span>Inauguration</span></div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="inauguration">
+        <img src="i2.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #0d4f8b 0%, #7c3aed 100%);">
+        <i class="fas fa-ribbon" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Opening Ceremony</h4><span>Inauguration</span></div>
+      </div>
+    </div>
+    <!-- Expert Visit -->
+    <div class="gallery-item" data-cat="expert">
+        <img src="e1.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #b45309 0%, #1a7a3c 100%);">
+        <i class="fas fa-user-tie" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Professor Visit</h4><span>Expert Visit</span></div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="expert">
+        <img src="e2.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #0891b2 0%, #1a7a3c 100%);">
+        <i class="fas fa-handshake" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Industry Expert Interaction</h4><span>Expert Visit</span></div>
+      </div>
+    </div>
+    <!-- Biochemical -->
+    <div class="gallery-item" data-cat="biochemical">
+        <img src="c1.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #6d28d9 0%, #0d4f8b 100%);">
+        <i class="fas fa-microscope" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Seed Analysis</h4><span>Biochemical</span></div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="biochemical">
+        <img src="c2.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #1a7a3c 0%, #6d28d9 100%);">
+        <i class="fas fa-vial" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Lab Experiments</h4><span>Biochemical</span></div>
+      </div>
+    </div>
+    <!-- Achievements -->
+    <div class="gallery-item" data-cat="achievements">
+        <img src="a1.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #d97706 0%, #dc2626 100%);">
+        <i class="fas fa-trophy" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Award Ceremony</h4><span>Achievements</span></div>
+      </div>
+    </div>
+    <div class="gallery-item" data-cat="achievements">
+        <img src="a2.jpeg">
+      <div class="gallery-item-inner" style="background: linear-gradient(135deg, #c8a84b 0%, #1a7a3c 100%);">
+        <i class="fas fa-certificate" style="font-size:60px;color:rgba(255,255,255,0.3)"></i>
+      </div>
+      <div class="gallery-item-overlay">
+        <div><h4>Copyright Certificate</h4><span>Achievements</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="view-all-wrap" data-aos="fade-up">
+    <a href="#" class="btn-green"><i class="fas fa-images"></i> View All Gallery</a>
+  </div>
+</section>
+
+<!-- ===== CAMPUS 360 VIEW ===== -->
+<section id="campus-view">
+  <div class="campus-view-wrap">
+    <div class="campus-text" data-aos="fade-right">
+      <div class="section-tag">Campus</div>
+      <h2>Explore Our College Campus in 360°</h2>
+      <p>GSSS Institute of Engineering and Technology for Women, Mysuru — our home of innovation. Nestled in the heart of the city, our campus fosters research, creativity, and academic excellence.</p>
+      <div class="campus-features">
+        <div class="campus-feat"><i class="fas fa-map-marker-alt"></i> Mysuru, Karnataka, India</div>
+        <div class="campus-feat"><i class="fas fa-building"></i> State-of-the-art research facilities</div>
+        <div class="campus-feat"><i class="fas fa-flask"></i> Dedicated plasma agriculture laboratory</div>
+        <div class="campus-feat"><i class="fas fa-wifi"></i> Smart campus with modern infrastructure</div>
+        <div class="campus-feat"><i class="fas fa-leaf"></i> Eco-friendly green campus</div>
+      </div>
+      <a href="https://www.google.com/maps/@12.361444066722397,76.6287327771829,13z?hl=en-US&gl=US" target="_blank" class="btn-green">
+        <i class="fas fa-street-view"></i> Open 360° View
+      </a>
+    </div>
+    <div class="map-container" data-aos="fade-left">
+      <div class="map-badge"><i class="fas fa-map-pin"></i> GSSS IET for Women, Mysuru</div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62484.96!2d76.6287327!3d12.361444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf701903e1491f%3A0x2decd0478a1cd9a8!2sGSSS%20Institute%20of%20Engineering%20and%20Technology%20for%20Women!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="GSSS IET Campus Map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTRIBUTORS ===== -->
+<section id="contributors">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Our Team</div>
+    <h2 class="section-title">The Minds Behind AgriVision</h2>
+    <p class="section-desc">Guided by expertise and driven by passion — meet the team that makes plasma agriculture a reality.</p>
+  </div>
+
+  <!-- Guide Card -->
+  <div class="guide-card" data-aos="zoom-in">
+    <div class="guide-left">
+      <div class="guide-avatar">
+        <!-- Replace with: <img src="dr-jagadisha.jpg" alt="Dr. Jagadisha N"> -->
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <div class="guide-name">Dr. Jagadisha N</div>
+      <img src="https://geethashishu.in/images/jagadeesh_n.jpg" alt="Dr. Jagadisha N">
+      <div class="guide-role">Principal Guide</div>
+    </div>
+    <div class="guide-right">
+      <h3>Dr. Jagadisha N</h3>
+      <div class="guide-quals">B.E · M.Tech · Ph.D · IEEE Senior Member · AMIE · MISTE · LM PSI · LM ISLE</div>
+      <p class="guide-desc">A distinguished academician and researcher with decades of experience in electrical engineering and plasma technology. Dr. Jagadisha N has been instrumental in establishing the Plasma Agriculture Laboratory and guiding students toward impactful research that bridges the gap between technology and sustainable agriculture. His mentorship and IEEE-level expertise have led to multiple research publications and the secured copyright of AgriVision.</p>
+      <div class="guide-tags">
+        <span class="guide-tag">IEEE Senior Member</span>
+        <span class="guide-tag">Plasma Technology</span>
+        <span class="guide-tag">Research Mentor</span>
+        <span class="guide-tag">Electrical Engineering</span>
+        <span class="guide-tag">Sustainable Agri</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Students -->
+  <div class="students-section" data-aos="fade-up">
+    <h2 class="students-title">Student Contributors</h2>
+    <div class="students-slider-wrap">
+      <div class="students-track" id="students-track">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESEARCH ===== -->
+<section id="research">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Research Areas</div>
+    <h2 class="section-title">Our Core Research Focus</h2>
+    <p class="section-desc">Exploring the frontiers of plasma physics applied to agricultural challenges for a sustainable future.</p>
+  </div>
+  <div class="research-grid">
+    <div class="research-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="research-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Cold Plasma Seed Treatment</h3>
+      <p>Exposing agricultural seeds to non-thermal plasma discharges at controlled voltages (optimal: 18kV) to enhance germination rate, seedling vigor, and crop yield.</p>
+      <span class="research-tag">Core Research</span>
+    </div>
+    <div class="research-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="research-icon"><i class="fas fa-dna"></i></div>
+      <h3>Biochemical Response Analysis</h3>
+      <p>Studying enzyme activity, protein content, and antioxidant capacity of plasma-treated seeds to understand the underlying biological mechanisms of treatment.</p>
+      <span class="research-tag">Biochemistry</span>
+    </div>
+    <div class="research-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="research-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Crop Yield Enhancement</h3>
+      <p>Conducting field trials with plasma-treated tomato, wheat, and leafy vegetable seeds to quantify improvements in yield, nutritional value, and disease resistance.</p>
+      <span class="research-tag">Applied Research</span>
+    </div>
+    <div class="research-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="research-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Pathogen Deactivation</h3>
+      <p>Investigating the antimicrobial properties of plasma to reduce fungal and bacterial pathogens on seed surfaces without any chemical treatment.</p>
+      <span class="research-tag">Plant Protection</span>
+    </div>
+    <div class="research-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="research-icon"><i class="fas fa-solar-panel"></i></div>
+      <h3>Plasma Reactor Design</h3>
+      <p>Engineering compact, energy-efficient plasma reactors suitable for agricultural settings with easy scalability for small and large-scale farming applications.</p>
+      <span class="research-tag">Engineering</span>
+    </div>
+    <div class="research-card" data-aos="fade-up" data-aos-delay="500">
+      <div class="research-icon"><i class="fas fa-globe-asia"></i></div>
+      <h3>Sustainable Agriculture Impact</h3>
+      <p>Assessing the environmental and economic impact of plasma agriculture versus conventional chemical treatments across different crops and soil conditions.</p>
+      <span class="research-tag">Sustainability</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">What People Say About AgriVision</h2>
+    <p class="section-desc">Voices from students, faculty, and researchers who have experienced the impact of our work.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="testi-quote">"</div>
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">AgriVision opened my eyes to how technology can directly solve real-world agricultural problems. Working on the plasma seed treatment project was a life-changing research experience. The results at 18kV were beyond our expectations.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, var(--green), var(--blue));">H</div>
+        <div class="testi-info">
+          <strong>Hamsa R</strong>
+          <span>Student Researcher, AgriVision</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card" data-aos="fade-up" data-aos-delay="120">
+      <div class="testi-quote">"</div>
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">The biochemical analysis we conducted as part of this project gave us hands-on exposure to research methodologies rarely seen at the undergraduate level. Dr. Jagadisha's mentorship made complex plasma physics approachable and exciting.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, #6d28d9, #0d4f8b);">A</div>
+        <div class="testi-info">
+          <strong>Apoorva P</strong>
+          <span>Student Researcher, AgriVision</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card" data-aos="fade-up" data-aos-delay="240">
+      <div class="testi-quote">"</div>
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+      </div>
+      <p class="testi-text">As an expert visitor to the lab, I was thoroughly impressed by the technical rigor and the enthusiasm of the student team. The plasma reactor setup and the seed treatment methodology demonstrated real innovation potential for Indian agriculture.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background: linear-gradient(135deg, #b45309, #dc2626);">P</div>
+        <div class="testi-info">
+          <strong>Prof. Expert Visitor</strong>
+          <span>Industry Expert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="background: var(--off-white);">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">Get in Touch with AgriVision</h2>
+    <p class="section-desc">Reach out for collaborations, research inquiries, or to learn more about our plasma agriculture work.</p>
+  </div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px; max-width:900px; margin:0 auto;" data-aos="fade-up">
+    <div style="background:#fff; border-radius:16px; padding:36px 28px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <div style="width:64px;height:64px;background:var(--green-pale);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--green);font-size:26px;">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      <h4 style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:10px;">Location</h4>
+      <p style="color:var(--gray);font-size:0.92rem;line-height:1.6;">GSSS Institute of Engineering & Technology for Women, Mysuru, Karnataka 570016</p>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:36px 28px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <div style="width:64px;height:64px;background:var(--green-pale);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--green);font-size:26px;">
+        <i class="fab fa-instagram"></i>
+      </div>
+      <h4 style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:10px;">Instagram</h4>
+      <a href="https://www.instagram.com/gsssietw/" target="_blank" style="color:var(--green);font-size:0.92rem;font-weight:600;">@gsssietw</a>
+    </div>
+    <div style="background:#fff; border-radius:16px; padding:36px 28px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+      <div style="width:64px;height:64px;background:var(--green-pale);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--green);font-size:26px;">
+        <i class="fab fa-facebook-f"></i>
+      </div>
+      <h4 style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:10px;">Facebook</h4>
+      <a href="https://www.facebook.com/gsssietwofficial" target="_blank" style="color:var(--green);font-size:0.92rem;font-weight:600;">gsssietwofficial</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Agri<span>Vision</span></div>
+      <p class="footer-desc">A college-based Plasma Agriculture Laboratory at GSSS IET for Women, Mysuru. Pioneering eco-friendly, plasma-based seed treatment for sustainable and productive agriculture in India.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/gsssietw/" target="_blank" class="footer-social"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/gsssietwofficial" target="_blank" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About AgriVision</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contributors">Our Team</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Research Areas</h4>
+      <ul class="footer-links">
+        <li><a href="#research">Plasma Seed Treatment</a></li>
+        <li><a href="#research">Biochemical Analysis</a></li>
+        <li><a href="#research">Crop Yield Study</a></li>
+        <li><a href="#research">Reactor Design</a></li>
+        <li><a href="#research">Pathogen Control</a></li>
+        <li><a href="#research">Sustainability Impact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>GSSS IET for Women, Mysuru, Karnataka 570016, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fab fa-instagram"></i>
+          <span><a href="https://www.instagram.com/gsssietw/" target="_blank" style="color:var(--green-light)">@gsssietw</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fab fa-facebook-f"></i>
+          <span><a href="https://www.facebook.com/gsssietwofficial" target="_blank" style="color:var(--green-light)">gsssietwofficial</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-copyright"></i>
+          <span>Copyright registered — Copyright Office of India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 <a href="#">AgriVision</a> — Plasma Agriculture Laboratory, GSSS IET for Women, Mysuru. All Rights Reserved.</p>
+    <p class="footer-copy" style="font-size:0.8rem; color:rgba(255,255,255,0.4);">Guided by <strong style="color:rgba(255,255,255,0.6)">Dr. Jagadisha N</strong> | IEEE Senior Member</p>
+  </div>
+</footer>
+
+<!-- ===== FLOATING SOCIAL ===== -->
+<div class="social-float">
+  <a href="https://www.instagram.com/gsssietw/" target="_blank" class="social-float-btn instagram" title="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/gsssietwofficial" target="_blank" class="social-float-btn facebook" title="Facebook">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+</div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- AOS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+  /* ===== PRELOADER ===== */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('founders-modal').classList.add('show');
+      }, 400);
+    }, 2700);
+  });
+
+  /* ===== MODAL ===== */
+  function closeModal() {
+    document.getElementById('founders-modal').classList.remove('show');
+  }
+  document.getElementById('founders-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ===== NAVBAR ===== */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    const bt = document.getElementById('back-top');
+    bt.classList.toggle('show', window.scrollY > 400);
+  });
+
+  function toggleMenu() {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobile-menu');
+    h.classList.toggle('open');
+    m.classList.toggle('open');
+  }
+
+  /* ===== PARTICLES ===== */
+  const particleContainer = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 80 + 20;
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 8}s;
+      animation-duration: ${6 + Math.random() * 6}s;
+    `;
+    particleContainer.appendChild(p);
+  }
+
+  /* ===== STUDENTS ===== */
+  const students = [
+    {name: 'Hamsa R', initials: 'HR', colors: ['#1a7a3c','#0d4f8b']},
+    {name: 'Apoorva P', initials: 'AP', colors: ['#6d28d9','#0d4f8b']},
+    {name: 'Anjali K', initials: 'AK', colors: ['#0891b2','#1a7a3c']},
+    {name: 'Dakshayini S', initials: 'DS', colors: ['#b45309','#dc2626']},
+    {name: 'Lakshmitha N', initials: 'LN', colors: ['#0d4f8b','#1a7a3c']},
+    {name: 'Lalitha S', initials: 'LS', colors: ['#7c3aed','#0891b2']},
+    {name: 'Likitha KV', initials: 'LK', colors: ['#1a7a3c','#b45309']},
+    {name: 'Anjana BS', initials: 'AB', colors: ['#dc2626','#7c3aed']},
+    {name: 'MS Kshama Jain', initials: 'MK', colors: ['#0891b2','#6d28d9']},
+    {name: 'Manasa', initials: 'MA', colors: ['#1a7a3c','#0d4f8b']},
+    {name: 'Gunashree MU', initials: 'GM', colors: ['#b45309','#1a7a3c']},
+    {name: 'Shivani HS', initials: 'SH', colors: ['#0d4f8b','#dc2626']},
+    {name: 'Varshini MR', initials: 'VM', colors: ['#6d28d9','#1a7a3c']},
+    {name: 'Nisha V', initials: 'NV', colors: ['#0891b2','#b45309']},
+  ];
+
+  const track = document.getElementById('students-track');
+  // Duplicate for seamless loop
+  [...students, ...students].forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'student-card';
+    card.innerHTML = `
+      <div class="student-avatar" style="background: linear-gradient(135deg, ${s.colors[0]}, ${s.colors[1]})">${s.initials}</div>
+      <div class="student-name">${s.name}</div>
+      <div class="student-dept">Researcher · AgriVision</div>
+    `;
+    track.appendChild(card);
+  });
+
+  /* ===== GALLERY FILTER ===== */
+  function filterGallery(el, cat) {
+    document.querySelectorAll('.gallery-cat').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+        item.style.opacity = '0';
+        setTimeout(() => { item.style.opacity = '1'; item.style.transition = 'opacity 0.4s'; }, 10);
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  /* ===== AOS ===== */
+  AOS.init({
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 60
+  });
+</script>
+</body>
+</html>
